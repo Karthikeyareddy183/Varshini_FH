@@ -11,8 +11,10 @@ import ParallaxHero from '../components/interactive/ParallaxHero'
 import FloatingParticles from '../components/interactive/FloatingParticles'
 import MagneticButton from '../components/interactive/MagneticButton'
 import ScrollReveal, { StaggerContainer, StaggerItem } from '../components/interactive/ScrollReveal'
-import InteractiveCard from '../components/interactive/InteractiveCard'
 import TestimonialSlider from '../components/interactive/TestimonialSlider'
+import PhotoMarquee from '../components/interactive/PhotoMarquee'
+import BoldStatement from '../components/interactive/BoldStatement'
+import ServiceTabs from '../components/interactive/ServiceTabs'
 
 export default function Home() {
   return (
@@ -45,7 +47,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Varshini Farm House
+            Varshini <em className="italic font-light text-secondary-400">Farm</em> House
           </motion.h1>
 
           <motion.p
@@ -123,8 +125,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Photo Marquee */}
+      <section className="bg-neutral-900 py-16 overflow-hidden">
+        <ScrollReveal preset="fadeUp">
+          <p className="text-center text-white/40 text-sm tracking-widest uppercase mb-8">
+            A glimpse of our world
+          </p>
+        </ScrollReveal>
+        <PhotoMarquee />
+        <ScrollReveal preset="fadeUp" delay={0.2}>
+          <div className="text-center mt-8">
+            <MagneticButton strength={0.2}>
+              <Button
+                to="/gallery"
+                variant="outline"
+                className="border-white/30 text-white hover:bg-white hover:text-neutral-900"
+              >
+                View Full Gallery
+              </Button>
+            </MagneticButton>
+          </div>
+        </ScrollReveal>
+      </section>
+
+      {/* Bold Statement */}
+      <BoldStatement
+        text="Where nature meets celebration, and every visit becomes a memory."
+        subtitle="10+ years of welcoming families, couples, and teams to our countryside sanctuary."
+      />
+
       {/* About Preview */}
-      <section className="section-padding bg-neutral-50">
+      <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <ScrollReveal preset="fadeLeft" duration={0.8}>
@@ -132,7 +163,7 @@ export default function Home() {
                 Our Story
               </span>
               <h2 className="heading-2 mt-2 mb-6">
-                A Sanctuary of Peace and Natural Beauty
+                A Sanctuary of <em className="italic font-light text-primary-500">Peace</em> and Natural Beauty
               </h2>
               <p className="text-body mb-6">
                 Varshini Farm House is more than just a destination—it's an experience
@@ -175,8 +206,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section with Interactive Cards */}
-      <section className="section-padding bg-white">
+      {/* Services Section with Auto-Rotating Tabs */}
+      <section className="section-padding bg-neutral-50">
         <div className="container-custom">
           <ScrollReveal preset="blur">
             <SectionHeader
@@ -186,117 +217,22 @@ export default function Home() {
             />
           </ScrollReveal>
 
-          <StaggerContainer staggerDelay={0.1} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DEFAULT_SERVICES.map((service, index) => (
-              <StaggerItem key={service.slug} preset="fadeUp">
-                <InteractiveCard>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="group block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <motion.img
-                        src={`https://images.unsplash.com/photo-${
-                          index === 0
-                            ? '1510798831971-661eb04b3739'
-                            : index === 1
-                            ? '1464366400600-7168b8af9bc3'
-                            : index === 2
-                            ? '1500076656116-558758c991c1'
-                            : '1488459716781-31db52582fe9'
-                        }?w=400&q=80`}
-                        alt={service.title}
-                        className="w-full h-full object-cover"
-                        whileHover={{ scale: 1.03 }}
-                        transition={{ duration: 0.8, ease: 'easeOut' }}
-                      />
-                    </div>
-                    <div className="p-6">
-                      <h3 className="font-serif font-semibold text-lg mb-2 group-hover:text-primary-500 transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-gray-600 text-sm line-clamp-2">
-                        {service.description}
-                      </p>
-                      <span className="inline-flex items-center mt-4 text-primary-500 text-sm font-medium">
-                        Learn More <ArrowRight className="ml-1 w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-                  </Link>
-                </InteractiveCard>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <ScrollReveal preset="fadeUp" delay={0.15}>
+            <ServiceTabs services={DEFAULT_SERVICES} />
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Gallery Preview with particles */}
-      <section className="section-padding bg-primary-500 relative overflow-hidden">
-        {/* Particles on the gallery section */}
+      {/* Testimonials - dark contrast section */}
+      <section className="section-padding bg-neutral-900 relative overflow-hidden">
         <FloatingParticles count={20} />
-
         <div className="container-custom relative z-10">
-          <ScrollReveal preset="blur">
-            <SectionHeader
-              subtitle="Visual Journey"
-              title="Explore Our Farm"
-              description="Get a glimpse of the beautiful experiences awaiting you at Varshini Farm House."
-              light
-            />
-          </ScrollReveal>
-
-          <StaggerContainer staggerDelay={0.1} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              'photo-1500076656116-558758c991c1',
-              'photo-1516253593875-bd7ba052fbc5',
-              'photo-1510798831971-661eb04b3739',
-              'photo-1464366400600-7168b8af9bc3',
-            ].map((photo, index) => (
-              <StaggerItem
-                key={photo}
-                preset="scaleUp"
-              >
-                <div
-                  className={`overflow-hidden rounded-xl ${
-                    index === 0 ? 'md:col-span-2 md:row-span-2' : ''
-                  }`}
-                >
-                  <motion.img
-                    src={`https://images.unsplash.com/${photo}?w=600&q=80`}
-                    alt="Farm gallery"
-                    className="w-full h-full object-cover"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.5 }}
-                  />
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-
-          <ScrollReveal preset="fadeUp" delay={0.3}>
-            <div className="text-center mt-8">
-              <MagneticButton strength={0.2}>
-                <Button
-                  to="/gallery"
-                  variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-primary-500"
-                >
-                  View Full Gallery
-                </Button>
-              </MagneticButton>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom">
           <ScrollReveal preset="blur">
             <SectionHeader
               subtitle="Testimonials"
               title="What Our Guests Say"
               description="Don't just take our word for it. Here's what our guests have to say about their experience."
+              light
             />
           </ScrollReveal>
 
@@ -331,7 +267,7 @@ export default function Home() {
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 }}
                 >
-                  Ready to Experience Farm Life?
+                  Ready to Experience <em className="italic font-light text-secondary-400">Farm Life</em>?
                 </motion.h2>
                 <motion.p
                   className="text-white/90 mb-8"

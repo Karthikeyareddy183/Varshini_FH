@@ -87,8 +87,8 @@ export default function TestimonialSlider({ testimonials }) {
             <div
               className={`h-1.5 rounded-full transition-all duration-500 ${
                 groupIndex === i
-                  ? 'w-6 bg-primary-500'
-                  : 'w-1.5 bg-gray-300 group-hover:bg-gray-400'
+                  ? 'w-6 bg-secondary-400'
+                  : 'w-1.5 bg-white/30 group-hover:bg-white/50'
               }`}
             />
           </button>
