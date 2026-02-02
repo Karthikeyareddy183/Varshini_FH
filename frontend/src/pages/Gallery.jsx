@@ -5,6 +5,7 @@ import SEO from '../components/ui/SEO'
 import SectionHeader from '../components/ui/SectionHeader'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 import { GALLERY_CATEGORIES } from '../lib/constants'
+import ScrollReveal from '../components/interactive/ScrollReveal'
 
 // Sample gallery images (will be replaced by API data)
 const sampleImages = [
@@ -102,23 +103,25 @@ export default function Gallery() {
       <section className="section-padding bg-white">
         <div className="container-custom">
           {/* Category Filter */}
-          <div className="flex justify-center mb-12">
-            <div className="inline-flex bg-neutral-100 rounded-full p-1">
-              {GALLERY_CATEGORIES.map((category) => (
-                <button
-                  key={category.value}
-                  onClick={() => setActiveCategory(category.value)}
-                  className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeCategory === category.value
-                      ? 'bg-primary-500 text-white'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                >
-                  {category.label}
-                </button>
-              ))}
+          <ScrollReveal preset="fadeUp">
+            <div className="flex justify-center mb-12">
+              <div className="inline-flex bg-neutral-100 rounded-full p-1">
+                {GALLERY_CATEGORIES.map((category) => (
+                  <button
+                    key={category.value}
+                    onClick={() => setActiveCategory(category.value)}
+                    className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
+                      activeCategory === category.value
+                        ? 'bg-primary-500 text-white'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    {category.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Images Grid */}
           {loading ? (
@@ -136,18 +139,20 @@ export default function Gallery() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
                     className={`overflow-hidden rounded-xl cursor-pointer group ${
                       index === 0 || index === 5 ? 'md:col-span-2 md:row-span-2' : ''
                     }`}
                     onClick={() => openLightbox(index)}
                   >
                     <div className="relative aspect-square overflow-hidden">
-                      <img
+                      <motion.img
                         src={image.url}
                         alt={image.alt}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-cover"
+                        whileHover={{ scale: 1.03 }}
+                        transition={{ duration: 0.8, ease: 'easeOut' }}
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
                         <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity font-medium">

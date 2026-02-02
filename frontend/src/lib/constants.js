@@ -105,7 +105,6 @@ export const TESTIMONIALS = [
     location: 'Bangalore',
     rating: 5,
     text: "An absolutely magical experience! The farm stay was perfect for our family getaway. The kids loved feeding the animals and we all enjoyed the peaceful atmosphere.",
-    image: '/images/testimonials/person1.jpg',
   },
   {
     id: 2,
@@ -113,7 +112,6 @@ export const TESTIMONIALS = [
     location: 'Mumbai',
     rating: 5,
     text: "We hosted our anniversary celebration here and it couldn't have been more perfect. The team went above and beyond to make our day special.",
-    image: '/images/testimonials/person2.jpg',
   },
   {
     id: 3,
@@ -121,6 +119,40 @@ export const TESTIMONIALS = [
     location: 'Hyderabad',
     rating: 5,
     text: 'The organic produce is exceptional! We now order regularly and the quality is consistently excellent. Highly recommend their farm tours too.',
-    image: '/images/testimonials/person3.jpg',
+  },
+  {
+    id: 4,
+    name: 'Vikram Patel',
+    location: 'Chennai',
+    rating: 5,
+    text: 'A perfect weekend escape from the city. The cottages are cozy, the food is incredible, and waking up to the sound of birds was truly refreshing.',
+  },
+  {
+    id: 5,
+    name: 'Meera Krishnan',
+    location: 'Pune',
+    rating: 5,
+    text: 'We brought our entire team for a corporate retreat and everyone absolutely loved it. The bonfire night and farm tour were the highlights.',
+  },
+  {
+    id: 6,
+    name: 'Arun Nair',
+    location: 'Kochi',
+    rating: 5,
+    text: "The farm-to-table dining experience was unlike anything we've had before. Fresh, flavourful, and made with so much love. We'll definitely be back.",
+  },
+  {
+    id: 7,
+    name: 'Deepika Joshi',
+    location: 'Delhi',
+    rating: 5,
+    text: 'Our children still talk about their time at the farm. The guided tour was educational and fun. A truly wholesome family experience.',
+  },
+  {
+    id: 8,
+    name: 'Suresh Rao',
+    location: 'Mysore',
+    rating: 5,
+    text: 'Celebrated my parents\' golden anniversary here. The setting was beautiful, the staff was warm, and the arrangements were flawless.',
   },
 ]

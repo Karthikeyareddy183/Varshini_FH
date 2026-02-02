@@ -6,6 +6,8 @@ import SEO from '../components/ui/SEO'
 import Button from '../components/ui/Button'
 import { CONTACT_INFO, SERVICE_TYPES } from '../lib/constants'
 import { inquiriesApi } from '../lib/api'
+import ScrollReveal from '../components/interactive/ScrollReveal'
+import MagneticButton from '../components/interactive/MagneticButton'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -60,9 +62,11 @@ export default function Contact() {
             <p className="text-body mb-8">
               We've received your inquiry and will get back to you within 24 hours.
             </p>
-            <Button to="/" variant="primary">
-              Back to Home
-            </Button>
+            <MagneticButton strength={0.2}>
+              <Button to="/" variant="primary">
+                Back to Home
+              </Button>
+            </MagneticButton>
           </motion.div>
         </div>
       </>
@@ -109,63 +113,49 @@ export default function Contact() {
         <div className="container-custom">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-1"
-            >
+            <ScrollReveal preset="fadeLeft" duration={0.8} className="lg:col-span-1">
               <h2 className="heading-3 mb-6">Contact Information</h2>
               <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-primary-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Address</h3>
-                    <p className="text-gray-600 text-sm">{CONTACT_INFO.address}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-primary-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                    <a
-                      href={`tel:${CONTACT_INFO.phone}`}
-                      className="text-gray-600 text-sm hover:text-primary-500 transition-colors"
-                    >
-                      {CONTACT_INFO.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-primary-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                    <a
-                      href={`mailto:${CONTACT_INFO.email}`}
-                      className="text-gray-600 text-sm hover:text-primary-500 transition-colors"
-                    >
-                      {CONTACT_INFO.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-6 h-6 text-primary-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Hours</h3>
-                    <p className="text-gray-600 text-sm">{CONTACT_INFO.hours}</p>
-                  </div>
-                </div>
+                {[
+                  { icon: MapPin, title: 'Address', content: CONTACT_INFO.address },
+                  {
+                    icon: Phone,
+                    title: 'Phone',
+                    content: CONTACT_INFO.phone,
+                    href: `tel:${CONTACT_INFO.phone}`,
+                  },
+                  {
+                    icon: Mail,
+                    title: 'Email',
+                    content: CONTACT_INFO.email,
+                    href: `mailto:${CONTACT_INFO.email}`,
+                  },
+                  { icon: Clock, title: 'Hours', content: CONTACT_INFO.hours },
+                ].map((item) => (
+                  <motion.div
+                    key={item.title}
+                    className="flex gap-4"
+                    whileHover={{ x: 2 }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                  >
+                    <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-6 h-6 text-primary-500" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900 mb-1">{item.title}</h3>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="text-gray-600 text-sm hover:text-primary-500 transition-colors"
+                        >
+                          {item.content}
+                        </a>
+                      ) : (
+                        <p className="text-gray-600 text-sm">{item.content}</p>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
 
               {/* Map */}
@@ -181,15 +171,10 @@ export default function Contact() {
                   title="Location Map"
                 />
               </div>
-            </motion.div>
+            </ScrollReveal>
 
             {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-2"
-            >
+            <ScrollReveal preset="fadeRight" duration={0.8} delay={0.1} className="lg:col-span-2">
               <div className="bg-neutral-50 rounded-2xl p-8 md:p-10">
                 <h2 className="heading-3 mb-2">Send Us an Inquiry</h2>
                 <p className="text-gray-600 mb-8">
@@ -315,20 +300,22 @@ export default function Contact() {
                     />
                   </div>
 
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    loading={loading}
-                    icon={Send}
-                    iconPosition="right"
-                    className="w-full md:w-auto"
-                  >
-                    Submit Inquiry
-                  </Button>
+                  <MagneticButton strength={0.15}>
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="lg"
+                      loading={loading}
+                      icon={Send}
+                      iconPosition="right"
+                      className="w-full md:w-auto"
+                    >
+                      Submit Inquiry
+                    </Button>
+                  </MagneticButton>
                 </form>
               </div>
-            </motion.div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

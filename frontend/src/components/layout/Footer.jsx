@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { MapPin, Phone, Mail, Facebook, Instagram, Twitter } from 'lucide-react'
 
 const quickLinks = [
@@ -18,11 +20,37 @@ const services = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+  const footerRef = useRef(null)
+  const mouseX = useMotionValue(0)
+  const smoothMouseX = useSpring(mouseX, { damping: 30, stiffness: 80 })
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ['start end', 'end end'],
+  })
+
+  // Giant text animates in slowly as you scroll to footer
+  const textY = useTransform(scrollYProgress, [0, 0.7, 1], [60, 15, 0])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.3, 1])
+  const textScale = useTransform(scrollYProgress, [0, 1], [0.95, 1])
+
+  // Very subtle mouse-reactive shift on the giant text
+  const textMoveX = useTransform(smoothMouseX, [-0.5, 0.5], [4, -4])
+
+  const handleMouseMove = (e) => {
+    if (!footerRef.current) return
+    const rect = footerRef.current.getBoundingClientRect()
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5)
+  }
 
   return (
-    <footer className="bg-primary-500 text-white">
-      {/* Main Footer */}
-      <div className="container-custom section-padding pb-8">
+    <footer
+      ref={footerRef}
+      className="bg-primary-500 text-white relative overflow-hidden"
+      onMouseMove={handleMouseMove}
+    >
+      {/* Main Footer Content */}
+      <div className="container-custom section-padding pb-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -37,33 +65,24 @@ export default function Footer() {
               Escape to nature and create unforgettable memories at our farm.
             </p>
             <div className="flex gap-4">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter size={18} />
-              </a>
+              {[
+                { icon: Facebook, label: 'Facebook', href: 'https://facebook.com' },
+                { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
+                { icon: Twitter, label: 'Twitter', href: 'https://twitter.com' },
+              ].map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
+                  aria-label={social.label}
+                  whileHover={{ scale: 1.05, y: -1 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                >
+                  <social.icon size={18} />
+                </motion.a>
+              ))}
             </div>
           </div>
 
@@ -75,7 +94,7 @@ export default function Footer() {
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-white/80 hover:text-secondary-400 transition-colors text-sm"
+                    className="text-white/80 hover:text-secondary-400 transition-all text-sm inline-block hover:translate-x-0.5 transform duration-500"
                   >
                     {link.name}
                   </Link>
@@ -92,7 +111,7 @@ export default function Footer() {
                 <li key={service.path}>
                   <Link
                     to={service.path}
-                    className="text-white/80 hover:text-secondary-400 transition-colors text-sm"
+                    className="text-white/80 hover:text-secondary-400 transition-all text-sm inline-block hover:translate-x-0.5 transform duration-500"
                   >
                     {service.name}
                   </Link>
@@ -136,7 +155,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      <div className="border-t border-white/10 relative z-10">
         <div className="container-custom py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-white/60 text-sm">
             &copy; {currentYear} Varshini Farm House. All rights reserved.
@@ -151,6 +170,51 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Giant "Varshini" Background Text */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden"
+        style={{
+          y: textY,
+          opacity: textOpacity,
+          scale: textScale,
+          x: textMoveX,
+        }}
+      >
+        <h2
+          className="font-serif font-bold text-center whitespace-nowrap leading-none"
+          style={{
+            fontSize: 'clamp(120px, 18vw, 320px)',
+            color: 'transparent',
+            WebkitTextStroke: '1.5px rgba(255,255,255,0.08)',
+            letterSpacing: '-0.02em',
+            transform: 'translateY(30%)',
+          }}
+        >
+          Varshini
+        </h2>
+      </motion.div>
+
+      {/* Secondary subtle filled text behind the stroke text */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden"
+        style={{
+          y: textY,
+          opacity: useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.02, 0.04]),
+          scale: textScale,
+        }}
+      >
+        <h2
+          className="font-serif font-bold text-center whitespace-nowrap leading-none text-white"
+          style={{
+            fontSize: 'clamp(120px, 18vw, 320px)',
+            letterSpacing: '-0.02em',
+            transform: 'translateY(30%)',
+          }}
+        >
+          Varshini
+        </h2>
+      </motion.div>
     </footer>
   )
 }

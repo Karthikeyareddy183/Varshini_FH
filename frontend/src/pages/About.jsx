@@ -3,6 +3,10 @@ import { Heart, Leaf, Users, Award } from 'lucide-react'
 import SEO from '../components/ui/SEO'
 import SectionHeader from '../components/ui/SectionHeader'
 import Button from '../components/ui/Button'
+import ScrollReveal, { StaggerContainer, StaggerItem } from '../components/interactive/ScrollReveal'
+import InteractiveCard from '../components/interactive/InteractiveCard'
+import MagneticButton from '../components/interactive/MagneticButton'
+import FloatingParticles from '../components/interactive/FloatingParticles'
 
 const values = [
   {
@@ -76,22 +80,16 @@ export default function About() {
       <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <img
+            <ScrollReveal preset="fadeLeft" duration={0.8}>
+              <motion.img
                 src="https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?w=800&q=80"
                 alt="Our farm"
                 className="rounded-2xl shadow-xl"
+                whileHover={{ scale: 1.01 }}
+                transition={{ duration: 0.7, ease: 'easeOut' }}
               />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            </ScrollReveal>
+            <ScrollReveal preset="fadeRight" duration={0.8} delay={0.1}>
               <span className="text-secondary-400 text-sm font-medium tracking-wider uppercase">
                 Since 2014
               </span>
@@ -116,7 +114,7 @@ export default function About() {
                   and unforgettable experiences.
                 </p>
               </div>
-            </motion.div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -124,107 +122,117 @@ export default function About() {
       {/* Values Section */}
       <section className="section-padding bg-neutral-50">
         <div className="container-custom">
-          <SectionHeader
-            subtitle="What We Believe"
-            title="Our Core Values"
-            description="These principles guide everything we do at Varshini Farm House."
-          />
+          <ScrollReveal preset="blur">
+            <SectionHeader
+              subtitle="What We Believe"
+              title="Our Core Values"
+              description="These principles guide everything we do at Varshini Farm House."
+            />
+          </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => (
-              <motion.div
-                key={value.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-lg text-center"
-              >
-                <div className="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="w-8 h-8 text-primary-500" />
-                </div>
-                <h3 className="font-serif font-semibold text-lg mb-3">
-                  {value.title}
-                </h3>
-                <p className="text-gray-600 text-sm">{value.description}</p>
-              </motion.div>
+          <StaggerContainer staggerDelay={0.1} className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value) => (
+              <StaggerItem key={value.title} preset="fadeUp">
+                <InteractiveCard>
+                  <div className="bg-white p-8 rounded-2xl shadow-lg text-center">
+                    <motion.div
+                      className="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-4"
+                      whileHover={{ scale: 1.04, backgroundColor: 'rgba(45,90,61,0.1)' }}
+                      transition={{ duration: 0.5, ease: 'easeOut' }}
+                    >
+                      <value.icon className="w-8 h-8 text-primary-500" />
+                    </motion.div>
+                    <h3 className="font-serif font-semibold text-lg mb-3">
+                      {value.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm">{value.description}</p>
+                  </div>
+                </InteractiveCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Timeline Section */}
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <SectionHeader
-            subtitle="Our Journey"
-            title="Milestones"
-            description="Key moments in our journey from a small farm to a beloved destination."
-          />
+          <ScrollReveal preset="blur">
+            <SectionHeader
+              subtitle="Our Journey"
+              title="Milestones"
+              description="Key moments in our journey from a small farm to a beloved destination."
+            />
+          </ScrollReveal>
 
           <div className="max-w-3xl mx-auto">
             {milestones.map((milestone, index) => (
-              <motion.div
+              <ScrollReveal
                 key={milestone.year}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="flex gap-6 mb-8 last:mb-0"
+                preset={index % 2 === 0 ? 'fadeLeft' : 'fadeRight'}
+                delay={index * 0.08}
               >
-                <div className="flex flex-col items-center">
-                  <div className="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
-                    {milestone.year}
+                <div className="flex gap-6 mb-8 last:mb-0">
+                  <div className="flex flex-col items-center">
+                    <motion.div
+                      className="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-bold text-sm"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.5, ease: 'easeOut' }}
+                    >
+                      {milestone.year}
+                    </motion.div>
+                    {index < milestones.length - 1 && (
+                      <div className="w-0.5 h-full bg-primary-200 mt-2" />
+                    )}
                   </div>
-                  {index < milestones.length - 1 && (
-                    <div className="w-0.5 h-full bg-primary-200 mt-2" />
-                  )}
+                  <div className="bg-neutral-50 rounded-xl p-6 flex-1">
+                    <p className="text-gray-700 font-medium">{milestone.event}</p>
+                  </div>
                 </div>
-                <div className="bg-neutral-50 rounded-xl p-6 flex-1">
-                  <p className="text-gray-700 font-medium">{milestone.event}</p>
-                </div>
-              </motion.div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Farm Features */}
-      <section className="section-padding bg-primary-500 text-white">
-        <div className="container-custom">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
+      <section className="section-padding bg-primary-500 text-white relative overflow-hidden">
+        <FloatingParticles count={20} />
+        <div className="container-custom relative z-10">
+          <StaggerContainer staggerDelay={0.15} className="grid md:grid-cols-3 gap-8 text-center">
             {[
               { number: '50+', label: 'Acres of Land' },
               { number: '10,000+', label: 'Happy Guests' },
               { number: '10+', label: 'Years of Service' },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <p className="text-5xl md:text-6xl font-serif font-bold text-secondary-400">
-                  {stat.number}
-                </p>
-                <p className="text-white/80 mt-2">{stat.label}</p>
-              </motion.div>
+            ].map((stat) => (
+              <StaggerItem key={stat.label} preset="scaleUp">
+                <div>
+                  <p className="text-5xl md:text-6xl font-serif font-bold text-secondary-400">
+                    {stat.number}
+                  </p>
+                  <p className="text-white/80 mt-2">{stat.label}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* CTA */}
       <section className="section-padding bg-neutral-50">
         <div className="container-custom text-center">
-          <h2 className="heading-2 mb-4">Ready to Visit?</h2>
-          <p className="text-body max-w-2xl mx-auto mb-8">
-            We'd love to welcome you to Varshini Farm House. Reach out to plan your
-            perfect countryside escape.
-          </p>
-          <Button to="/contact" variant="primary" size="lg">
-            Contact Us
-          </Button>
+          <ScrollReveal preset="fadeUp">
+            <h2 className="heading-2 mb-4">Ready to Visit?</h2>
+            <p className="text-body max-w-2xl mx-auto mb-8">
+              We'd love to welcome you to Varshini Farm House. Reach out to plan your
+              perfect countryside escape.
+            </p>
+            <MagneticButton strength={0.2}>
+              <Button to="/contact" variant="primary" size="lg">
+                Contact Us
+              </Button>
+            </MagneticButton>
+          </ScrollReveal>
         </div>
       </section>
     </>
